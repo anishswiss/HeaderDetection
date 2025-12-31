@@ -1,0 +1,105 @@
+{
+  "pdf_file": "LM12344.pdf",
+  "tables": [
+    {
+      "table_id": "LM12344_p2_t4",
+      "rows": [
+        [
+          "Past Payments Breakdown",
+          "",
+          ""
+        ],
+        [
+          "Type",
+          "Paid\nLast Month",
+          "Paid\nYear to Date"
+        ],
+        [
+          "Principal",
+          "$373.26",
+          "$4,361.02"
+        ],
+        [
+          "Interest",
+          "$744.16",
+          "$9,048.02"
+        ],
+        [
+          "Escrow (Taxes & Insurance)",
+          "$317.30",
+          "$3,891.26"
+        ],
+        [
+          "Insurance",
+          "$0.00",
+          "$0.00"
+        ],
+        [
+          "Fees",
+          "$0.00",
+          "$0.00"
+        ],
+        [
+          "Miscellaneous",
+          "$0.00",
+          "$0.00"
+        ],
+        [
+          "Partial Payment (Unapplied)*",
+          "$0.00",
+          "$0.00"
+        ]       
+      ],
+      "labels": [
+        "N",
+        "H",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "page": 2,
+      "table_index": 4,
+      "source": "camelot_lattice"
+    },
+    {
+      "table_id": "LM12344_p2_t5",
+      "rows": [
+        [
+          "**Delinquency Notice**"
+        ],
+        [
+          "You are late on your mortgage payments. Failure to bring your loan current may\nresult in fees or foreclosure - the loss of your home. As of December 1, you are 49\ndays delinquent on your mortgage loan.\nRecent Account History\n9\n● Payment due 11/01/13: Unpaid balance of $1490.59\n●  Payment due 12/01/13: Unpaid balance of $1490.59\n●  Current payment due 01/01/14: $1434.72\n● Total: $4,415.90 due. You must pay this amount to bring your loan current.\nIf You Are Experiencing Financial Difficulty: See back for information\nabout mortgage counseling or assistance."
+        ]
+      ],
+      "labels": [
+        "H",
+        "D"
+      ],
+      "page": 2,
+      "table_index": 5,
+      "source": "camelot_lattice"
+    },
+    {
+      "table_id": "LM12344_p2_t6",
+      "rows": [
+        [
+          "Important Message"
+        ],
+        [
+          "11"
+        ]
+      ],
+      "labels": [
+        "H",
+        "D"
+      ],
+      "page": 2,
+      "table_index": 6,
+      "source": "camelot_lattice"
+    }
+  ]
+}

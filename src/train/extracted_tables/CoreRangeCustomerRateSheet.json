@@ -1,0 +1,150 @@
+{
+  "pdf_file": "CoreRangeCustomerRateSheet.pdf",
+  "tables": [
+    {
+      "table_id": "CoreRangeCustomerRateSheet_p1_t0",
+      "rows": [
+        [
+          "This Rate Sheet is for information only and does not constitute a Personalised Mortgage Information Sheet. Rates are subject to change and withdrawal at any time, without notice.\nTo confirm the most up to date rates available, or discuss your existing mortgage, please speak to our Customer Mortgage Expert team for full details by calling 0333 202 7580*\n*Lines are open Monday to Friday 08:00 – 20:00, Saturdays and Public Holidays 09:00 – 17:00. Calls to 03 numbers from a landline or mobile cost no more than calls to geographic numbers (01 or 02) and are included in any inclusive minutes and \ndiscount schemes you may have.\nMessage us- Securely through the Barclays App (Monday to Friday 08:00 – 20:00 & Saturday 09:00 – 17:00)\nThe Bank of England Base Rate (BEBR) is a variable rate set by the Bank of England. BEBR is currently 3.75%.\nRepresentative example:\nA capital and interest mortgage of £164,640 payable over 276 months on a fixed rate of 4.81% for 5 years and then our variable tracker rate of 1.99% above the Bank of \nEngland Base Rate (currently 3.75%), for the remaining term would require 60 monthly payments of £1,124.44 and 216 monthly payments of £1,218.15. \nThe total amount payable would be £374,545.20 made up of the loan amount plus interest and £0 (product fee), £80 (final repayment charge), £25 (completion fee).\nThe overall cost for comparison is 5.5% APRC representative.",
+          ""
+        ]
+      ],
+      "labels": [
+        "H"
+      ],
+      "page": 1,
+      "table_index": 0,
+      "source": "camelot_lattice"
+    },
+    {
+      "table_id": "CoreRangeCustomerRateSheet_p1_t1",
+      "rows": [
+        [
+          "Product Type",
+          "Initial Interest \nRate",
+          "Product Fee",
+          "LTV",
+          "Minimum/Maximum Loan \nSize",
+          "Product/ ERC end \ndate",
+          "Early Repayment Charge",
+          "Follow On Rate",
+          "Overall Cost for \nComparison"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.21%",
+          "3.96%",
+          "£999",
+          "60%",
+          "£5000 - £2m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.49%",
+          "4.24%",
+          "£0",
+          "60%",
+          "£5000 - £2m",
+          "2 Years",
+          "1% of balance repaid",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.36%",
+          "4.11%",
+          "£999",
+          "75%",
+          "£5000 - £2m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "Premier 2 Yr Tracker at BEBR +0.50%",
+          "4.25%",
+          "£0",
+          "75%",
+          "£5000 - £2m",
+          "2 Years",
+          "1% of balance repaid",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.73%",
+          "4.48%",
+          "£999",
+          "85%",
+          "£5000 - £2m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.7% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +1.10%",
+          "4.85%",
+          "£999",
+          "90%",
+          "£5000 - £640000",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.8% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.35%",
+          "4.10%",
+          "£1,999",
+          "60%",
+          "£5000 - £10m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.55%",
+          "4.30%",
+          "£1,999",
+          "70%",
+          "£5000 - £10m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ],
+        [
+          "2 Yr Tracker at BEBR +0.57%",
+          "4.32%",
+          "£1,999",
+          "75%",
+          "£5000 - £5m",
+          "2 Years",
+          "None",
+          "Residential Tracker at BEBR which is variable, \ncurrently 3.75% + 1.99% = 5.74% for term",
+          "5.6% APRC"
+        ]
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "page": 1,
+      "table_index": 1,
+      "source": "camelot_lattice"
+    }
+  ]
+}

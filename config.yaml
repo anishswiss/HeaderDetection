@@ -1,0 +1,35 @@
+# Model Configuration
+model:
+  base_model: "distilbert-base-uncased"  # Options: distilbert-base-uncased, roberta-base, bert-base-uncased
+  num_labels: 2  # HEADER and DATA
+  max_length: 512  # BERT token limit
+  dropout: 0.1
+
+# Training Configuration
+training:
+  output_dir: "./models/header_detector"
+  num_epochs: 10
+  batch_size: 16
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  warmup_steps: 100
+  gradient_accumulation_steps: 1
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+  save_total_limit: 3
+  seed: 42
+
+# Data Configuration
+data:
+  train_file: "./src/train/training_data.jsonl"
+  val_file: "./src/train/val_data.jsonl"
+  test_file: "./src/train/test_data.jsonl"
+  max_rows_per_table: 100  # Maximum rows to process per table
+  row_truncation_length: 200  # Max characters per row before truncation
+
+# Evaluation Configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  per_row_metrics: true
+

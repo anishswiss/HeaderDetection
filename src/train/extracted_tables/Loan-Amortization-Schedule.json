@@ -1,0 +1,59 @@
+{
+  "pdf_file": "Loan-Amortization-Schedule.pdf",
+  "tables": [
+    {
+      "table_id": "Loan-Amortization-Schedule_p5_t1",
+      "rows": [
+        [
+          "Period",
+          "Date",
+          "Beginning Balance",
+          "Total Payment",
+          "Additional Payment",
+          "Interest Paid",
+          "Principal Paid",
+          "Ending Balance"
+        ],
+        [
+          "0",
+          "30/04/2009",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",          
+          "04/29/2010",
+          "$5000.00",
+          "$1345.99",
+          "",
+          "$500.00",
+          "$818.9",
+          "$4181.01"
+        ],
+        [
+          "1",          
+          "04/29/2011",
+          "$4181.00",
+          "$1318.99",
+          "",
+          "$418.00",
+          "$900.81",
+          "$4181.01"
+        ],
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D",
+        "D"     
+      ],
+      "page": 5,
+      "table_index": 1,
+      "source": "camelot_lattice"
+    }
+  ]
+}

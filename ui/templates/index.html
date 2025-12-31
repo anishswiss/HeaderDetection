@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Row Labeling UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .file-selector {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-selector label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .file-selector select {
+            flex: 1;
+            min-width: 300px;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .file-selector select:hover {
+            border-color: #667eea;
+        }
+
+        .file-selector select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .save-btn {
+            padding: 12px 30px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+        }
+
+        .save-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .delete-file-btn {
+            padding: 12px 30px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .delete-file-btn:hover {
+            background: #c82333;
+        }
+
+        .delete-file-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .table-container {
+            margin-bottom: 40px;
+        }
+
+        .table-header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 1.3em;
+        }
+
+        .table-info {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 2px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .row-label {
+            width: 120px;
+        }
+
+        .row-label select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .row-label select.H {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .row-label select.D {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .row-label select.N {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .row-label select:hover {
+            transform: scale(1.05);
+        }
+
+        .row-label select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .cell-content {
+            max-width: 400px;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .cell-editable {
+            width: 100%;
+            min-width: 200px;
+            padding: 8px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .cell-editable:hover {
+            border-color: #667eea;
+        }
+
+        .cell-editable:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .cell-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cell-label {
+            font-size: 0.75em;
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .row-actions {
+            width: 80px;
+            text-align: center;
+        }
+
+        .add-row-btn {
+            padding: 6px 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .add-row-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .add-row-btn:active {
+            transform: scale(0.95);
+        }
+
+        .delete-table-btn {
+            padding: 8px 16px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delete-table-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .delete-table-btn:active {
+            transform: scale(0.95);
+        }
+
+        .table-header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+
+        .legend-color.H {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .legend-color.D {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+
+        .legend-color.N {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Table Row Labeling UI</h1>
+            <p>Label and edit extracted table rows as Header (H), Data (D), or Not part of table (N)</p>
+            <p style="font-size: 0.85em; margin-top: 5px; opacity: 0.8;">Press Ctrl+S (or Cmd+S on Mac) to save</p>
+        </div>
+
+        <div class="controls">
+            <div class="file-selector">
+                <label for="fileSelect">Select JSON File:</label>
+                <select id="fileSelect">
+                    <option value="">-- Select a file --</option>
+                    {% for file in json_files %}
+                    <option value="{{ file }}">{{ file }}</option>
+                    {% endfor %}
+                </select>
+                <button class="save-btn" id="saveBtn" disabled title="Save changes to JSON file (Ctrl+S)">💾 Save Changes</button>
+                <button class="delete-file-btn" id="deleteFileBtn" disabled title="Delete the selected JSON file">🗑️ Delete File</button>
+            </div>
+            <div class="status" id="status"></div>
+        </div>
+
+        <div class="content" id="content">
+            <div class="empty-state">
+                <h2>Select a JSON file to begin</h2>
+                <p>Choose a file from the dropdown above to view and label tables</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentData = null;
+        let currentFilename = null;
+
+        const fileSelect = document.getElementById('fileSelect');
+        const saveBtn = document.getElementById('saveBtn');
+        const deleteFileBtn = document.getElementById('deleteFileBtn');
+        const content = document.getElementById('content');
+        const status = document.getElementById('status');
+
+        fileSelect.addEventListener('change', async (e) => {
+            const filename = e.target.value;
+            if (!filename) {
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <h2>Select a JSON file to begin</h2>
+                        <p>Choose a file from the dropdown above to view and label tables</p>
+                    </div>
+                `;
+                saveBtn.disabled = true;
+                deleteFileBtn.disabled = true;
+                currentFilename = null;
+                currentData = null;
+                return;
+            }
+
+            currentFilename = filename;
+            content.innerHTML = '<div class="loading">Loading...</div>';
+            saveBtn.disabled = true;
+            deleteFileBtn.disabled = false;
+
+            try {
+                const response = await fetch(`/api/table/${filename}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    showStatus(data.error, 'error');
+                    content.innerHTML = `<div class="empty-state"><h2>Error</h2><p>${data.error}</p></div>`;
+                    deleteFileBtn.disabled = true;
+                    return;
+                }
+
+                currentData = data;
+                renderTables(data);
+                saveBtn.disabled = false;
+            } catch (error) {
+                showStatus('Error loading file: ' + error.message, 'error');
+                content.innerHTML = `<div class="empty-state"><h2>Error</h2><p>${error.message}</p></div>`;
+                deleteFileBtn.disabled = true;
+            }
+        });
+
+        function renderTables(data) {
+            if (!data.tables || data.tables.length === 0) {
+                content.innerHTML = '<div class="empty-state"><h2>No tables found</h2></div>';
+                return;
+            }
+
+            let html = '<div class="legend">';
+            html += '<div class="legend-item"><div class="legend-color H"></div><span><strong>H</strong> - Header</span></div>';
+            html += '<div class="legend-item"><div class="legend-color D"></div><span><strong>D</strong> - Data</span></div>';
+            html += '<div class="legend-item"><div class="legend-color N"></div><span><strong>N</strong> - Not part of table</span></div>';
+            html += '</div>';
+
+            data.tables.forEach((table, tableIdx) => {
+                html += `<div class="table-container" data-table-index="${tableIdx}">`;
+                html += `<div class="table-header">`;
+                html += `<div><h2>Table ${tableIdx + 1}</h2></div>`;
+                html += `<div class="table-header-actions">`;
+                html += `<div class="table-info">ID: ${table.table_id} | Page: ${table.page} | Source: ${table.source}</div>`;
+                html += `<button class="delete-table-btn" data-table="${tableIdx}" title="Delete this table">🗑️ Delete Table</button>`;
+                html += `</div>`;
+                html += `</div>`;
+                html += `<div class="table-wrapper">`;
+                html += `<table>`;
+                
+                // Determine number of columns from first row
+                const numCols = table.rows.length > 0 ? (Array.isArray(table.rows[0]) ? table.rows[0].length : 1) : 1;
+                
+                // Build header
+                html += `<thead><tr><th style="width: 120px">Label</th>`;
+                for (let colIdx = 0; colIdx < numCols; colIdx++) {
+                    html += `<th>Column ${colIdx + 1}</th>`;
+                }
+                html += `<th style="width: 80px">Actions</th>`;
+                html += `</tr></thead>`;
+                html += `<tbody>`;
+
+                table.rows.forEach((row, rowIdx) => {
+                    const currentLabel = (table.labels && table.labels[rowIdx]) || 'D';
+                    const rowCells = Array.isArray(row) ? row : [row];
+                    
+                    html += `<tr>`;
+                    html += `<td class="row-label">`;
+                    html += `<select class="${currentLabel}" data-table="${tableIdx}" data-row="${rowIdx}">`;
+                    html += `<option value="H" ${currentLabel === 'H' ? 'selected' : ''}>H - Header</option>`;
+                    html += `<option value="D" ${currentLabel === 'D' ? 'selected' : ''}>D - Data</option>`;
+                    html += `<option value="N" ${currentLabel === 'N' ? 'selected' : ''}>N - Not part of table</option>`;
+                    html += `</select>`;
+                    html += `</td>`;
+                    
+                    // Create editable cells
+                    for (let colIdx = 0; colIdx < numCols; colIdx++) {
+                        const cellValue = rowCells[colIdx] !== undefined ? String(rowCells[colIdx]) : '';
+                        html += `<td>`;
+                        html += `<div class="cell-wrapper">`;
+                        html += `<textarea class="cell-editable" data-table="${tableIdx}" data-row="${rowIdx}" data-col="${colIdx}" rows="2">${escapeHtml(cellValue)}</textarea>`;
+                        html += `</div>`;
+                        html += `</td>`;
+                    }
+                    
+                    // Add row button
+                    html += `<td class="row-actions">`;
+                    html += `<button class="add-row-btn" data-table="${tableIdx}" data-row="${rowIdx}" title="Add row below">+ Add Row</button>`;
+                    html += `</td>`;
+                    
+                    html += `</tr>`;
+                });
+
+                html += `</tbody></table></div></div>`;
+            });
+
+            content.innerHTML = html;
+
+            // Add event listeners to all selects
+            document.querySelectorAll('select[data-table]').forEach(select => {
+                select.addEventListener('change', (e) => {
+                    const tableIdx = parseInt(e.target.dataset.table);
+                    const rowIdx = parseInt(e.target.dataset.row);
+                    const newLabel = e.target.value;
+
+                    // Update the label in currentData
+                    if (!currentData.tables[tableIdx].labels) {
+                        currentData.tables[tableIdx].labels = [];
+                    }
+                    currentData.tables[tableIdx].labels[rowIdx] = newLabel;
+
+                    // Update the select class for styling
+                    e.target.className = newLabel;
+                });
+            });
+
+            // Add event listeners to all editable cells
+            document.querySelectorAll('.cell-editable').forEach(textarea => {
+                textarea.addEventListener('input', (e) => {
+                    const tableIdx = parseInt(e.target.dataset.table);
+                    const rowIdx = parseInt(e.target.dataset.row);
+                    const colIdx = parseInt(e.target.dataset.col);
+                    const newValue = e.target.value;
+
+                    // Update the row in currentData
+                    if (!Array.isArray(currentData.tables[tableIdx].rows[rowIdx])) {
+                        currentData.tables[tableIdx].rows[rowIdx] = [currentData.tables[tableIdx].rows[rowIdx]];
+                    }
+                    
+                    // Ensure array is long enough
+                    while (currentData.tables[tableIdx].rows[rowIdx].length <= colIdx) {
+                        currentData.tables[tableIdx].rows[rowIdx].push('');
+                    }
+                    
+                    currentData.tables[tableIdx].rows[rowIdx][colIdx] = newValue;
+                });
+            });
+
+            // Add event listeners to all add row buttons
+            document.querySelectorAll('.add-row-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tableIdx = parseInt(e.target.dataset.table);
+                    const rowIdx = parseInt(e.target.dataset.row);
+                    
+                    // Determine number of columns from existing rows
+                    let numCols = 1;
+                    if (currentData.tables[tableIdx].rows.length > 0) {
+                        const firstRow = currentData.tables[tableIdx].rows[0];
+                        numCols = Array.isArray(firstRow) ? firstRow.length : 1;
+                    }
+                    
+                    // Create new empty row with same number of columns
+                    const newRow = Array(numCols).fill('');
+                    
+                    // Insert new row after current row
+                    currentData.tables[tableIdx].rows.splice(rowIdx + 1, 0, newRow);
+                    
+                    // Add default label 'D' for new row at the same position
+                    if (!currentData.tables[tableIdx].labels) {
+                        currentData.tables[tableIdx].labels = Array(currentData.tables[tableIdx].rows.length - 1).fill('D');
+                        currentData.tables[tableIdx].labels.push('D');
+                    } else {
+                        currentData.tables[tableIdx].labels.splice(rowIdx + 1, 0, 'D');
+                    }
+                    
+                    // Re-render tables to show new row
+                    renderTables(currentData);
+                });
+            });
+
+            // Add event listeners to all delete table buttons
+            document.querySelectorAll('.delete-table-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tableIdx = parseInt(e.target.dataset.table);
+                    const tableId = currentData.tables[tableIdx].table_id;
+                    
+                    // Confirm deletion
+                    if (confirm(`Are you sure you want to delete Table ${tableIdx + 1} (${tableId})?\n\nThis action cannot be undone.`)) {
+                        // Remove table from data
+                        currentData.tables.splice(tableIdx, 1);
+                        
+                        // If no tables left, show empty state
+                        if (currentData.tables.length === 0) {
+                            content.innerHTML = '<div class="empty-state"><h2>No tables remaining</h2><p>All tables have been deleted. Save changes to update the file.</p></div>';
+                            showStatus('Table deleted. Remember to save changes!', 'success');
+                        } else {
+                            // Re-render tables
+                            renderTables(currentData);
+                            showStatus(`Table ${tableIdx + 1} deleted. Remember to save changes!`, 'success');
+                        }
+                    }
+                });
+            });
+        }
+
+        async function saveChanges() {
+            if (!currentData || !currentFilename) {
+                showStatus('No data to save', 'error');
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                const response = await fetch(`/api/save/${currentFilename}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(currentData)
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showStatus('Error saving: ' + result.error, 'error');
+                } else {
+                    const message = result.message || `✓ Successfully saved to ${currentFilename}`;
+                    showStatus(message, 'success');
+                }
+            } catch (error) {
+                showStatus('Error saving: ' + error.message, 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = '💾 Save Changes';
+            }
+        }
+
+        saveBtn.addEventListener('click', saveChanges);
+
+        // Delete file functionality
+        deleteFileBtn.addEventListener('click', async () => {
+            if (!currentFilename) {
+                showStatus('No file selected to delete', 'error');
+                return;
+            }
+
+            // Confirm deletion
+            if (!confirm(`Are you sure you want to delete the file "${currentFilename}"?\n\nThis action cannot be undone and will permanently delete the file from the server.`)) {
+                return;
+            }
+
+            deleteFileBtn.disabled = true;
+            deleteFileBtn.textContent = 'Deleting...';
+
+            try {
+                const response = await fetch(`/api/delete/${currentFilename}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showStatus('Error deleting file: ' + result.error, 'error');
+                    deleteFileBtn.disabled = false;
+                } else {
+                    showStatus(`File "${currentFilename}" deleted successfully`, 'success');
+                    
+                    // Clear current view
+                    currentFilename = null;
+                    currentData = null;
+                    fileSelect.value = '';
+                    content.innerHTML = `
+                        <div class="empty-state">
+                            <h2>Select a JSON file to begin</h2>
+                            <p>Choose a file from the dropdown above to view and label tables</p>
+                        </div>
+                    `;
+                    saveBtn.disabled = true;
+                    
+                    // Refresh file list
+                    const filesResponse = await fetch('/api/files');
+                    const files = await filesResponse.json();
+                    
+                    // Update dropdown
+                    fileSelect.innerHTML = '<option value="">-- Select a file --</option>';
+                    files.forEach(file => {
+                        const option = document.createElement('option');
+                        option.value = file;
+                        option.textContent = file;
+                        fileSelect.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                showStatus('Error deleting file: ' + error.message, 'error');
+                deleteFileBtn.disabled = false;
+            } finally {
+                deleteFileBtn.textContent = '🗑️ Delete File';
+            }
+        });
+
+        // Add keyboard shortcut: Ctrl+S or Cmd+S to save
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                if (!saveBtn.disabled) {
+                    saveChanges();
+                }
+            }
+        });
+
+        function showStatus(message, type) {
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
+

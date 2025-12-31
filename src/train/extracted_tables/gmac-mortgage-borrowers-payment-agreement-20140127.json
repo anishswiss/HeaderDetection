@@ -1,0 +1,96 @@
+{
+  "pdf_file": "gmac-mortgage-borrowers-payment-agreement-20140127.pdf",
+  "tables": [
+    {
+      "table_id": "gmac-mortgage-borrowers-payment-agreement-20140127_p1_t0",
+      "rows": [
+        [
+          "Independent Foreclosure Review Payment Agreement Details – GMAC Mortgage",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "T\n   \nhe table below includes the number of eligible borrowers and payment amounts in each category for borrowers covered by the Independent Foreclosure \nReview Payment Agreement whose mortgages were serviced by GMAC Mortgage.  The agreement was announced in July 2013 between the Federal \nReserve Board and GMAC Mortgage.  The table contains only standard payout amounts; it does not include amounts for lost equity, which borrowers in \nthe first and third categories may receive in addition to the standard payout amounts, the payments calculated on a case-by-case basis in the second \ncategory, or any tax withholding (if applicable).  This table does not apply to borrowers covered by Independent Foreclosure Review Payment Agreement \nwhose mortgages were serviced by the other mortgage servicers participating in the agreement.  Tables that apply to those borrowers can be found at \nwww.federalreserve.gov/consumerinfo/independent-foreclosure-review-payment-agreement.htm.",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Category",
+          "Foreclosure \nStage",
+          "Borrowers  Who \nRequested  a Review \n \n   Number  of \nBorrowers      Payment",
+          "",
+          "All Other  Borrowers \n \n    Number  of \nBorrowers    Payment",
+          "",
+          "Total \nBorrowers"
+        ],
+        [
+          "",
+          "Completed",
+          "16",
+          "$125,000",
+          "89",
+          "$125,000",
+          "105"
+        ],
+        [
+          "Servicer charged servicemembers interest rates \nthat exceed SCRA Section 527 limits**",
+          "In process",
+          "0",
+          ">=$400",
+          "-",
+          ">=$400",
+          "-"
+        ],
+        [
+          "",
+          "Completed",
+          "0",
+          ">=$400",
+          "-",
+          ">=$400",
+          "-"
+        ],
+        [
+          "Servicer initiated  or completed foreclosure on \nborrower who was not in default*",
+          "In process",
+          "61",
+          "$5,000",
+          "544",
+          "$5,000",
+          "605"
+        ],
+        [
+          "",
+          "Rescinded",
+          "3",
+          "$15,000",
+          "7",
+          "$15,000",
+          "10"
+        ]
+      
+      ],
+      "labels": [
+        "N",
+        "N",
+        "H",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "page": 1,
+      "table_index": 0,
+      "source": "camelot_lattice"
+    }
+  ]
+}

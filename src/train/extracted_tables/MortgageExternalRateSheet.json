@@ -1,0 +1,59 @@
+{
+  "pdf_file": "MortgageExternalRateSheet.pdf",
+  "tables": [
+    {
+      "table_id": "MortgageExternalRateSheet_p1_t0",
+      "rows": [
+        [
+          "Product",
+          "Example \nLoan \nAmount",
+          "Max Loan \nAmount",
+          "Interest Rate",
+          "Discount \nPoints",
+          "APR",
+          "Est. Payment",
+          "Number of \nPayments"
+        ],
+        [
+          "30 Year Fixed Conforming",
+          "$425,000",
+          "$832,750",
+          "6.000%",
+          "0.375",
+          "6.119%",
+          "$2,548.09",
+          "360"
+        ],
+        [
+          "15 Year Fixed Conforming",
+          "$425,000",
+          "$832,750",
+          "5.500%",
+          "-0.125",
+          "5.615%",
+          "$3,472.60",
+          "180"
+        ],
+        [
+          "30 Year Fixed Jumbo",
+          "$1,249,126",
+          "$3,000,000",
+          "6.000%",
+          "0.375",
+          "6.097%",
+          "$7,489.14",
+          "360"
+        ]
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D",
+        "D"
+      ],
+      "page": 1,
+      "table_index": 0,
+      "source": "camelot_lattice"
+    }
+  ]
+}

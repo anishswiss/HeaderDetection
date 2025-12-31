@@ -1,0 +1,36 @@
+{
+  "pdf_file": "mortgagerates.pdf",
+  "tables": [
+    {
+      "table_id": "mortgagerates_p1_t2",
+      "rows": [
+        [
+          "Loan Amount",
+          "Standard LTV",
+          "Max LTV",
+          "LTV Rate Increases"
+        ],
+        [
+          "$0 - $832,750",
+          "95%",
+          "97%",
+          "N/A"
+        ],
+        [
+          ">$832,750 - $1,000,000",
+          "95%",
+          "95%",
+          "N/A"
+        ]
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D"
+      ],
+      "page": 1,
+      "table_index": 2,
+      "source": "camelot_lattice"
+    }
+  ]
+}

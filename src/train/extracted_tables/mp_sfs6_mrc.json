@@ -1,0 +1,79 @@
+{
+  "pdf_file": "mp_sfs6_mrc.pdf",
+  "tables": [
+    {
+      "table_id": "mp_sfs6_mrc_p9_t8",
+      "rows": [
+        [
+          "Case Number",
+          "Original Mortgage Amount",
+          "Termination Type",
+          "Termination Effective Date",
+          "Mortgage Reference Number",
+          "Property Address Street",
+          "Property Address City",
+          "Property Address State",
+          "Property Address Zip Code"
+        ],
+        [
+          "178-3456789",
+          "3137000",
+          "13",
+          "12/06/2013",
+          "F-102938",
+          "75 ELM DR",
+          "IRVINE",
+          "CA",
+          "55412"
+        ],
+        [
+          "178-3498001",
+          "234725",
+          "21",
+          "02/14/2014",
+          "F-102939",
+          "2560 LAKEVIEW DR",
+          "SAN JOSE",
+          "CA",
+          "95125"
+        ],
+        [
+          "178-2637889",
+          "165975",
+          "11",
+          "12/06/2013",
+          "A-511123",
+          "9 RIVER DR",
+          "Minneapolis",
+          "CA",
+          "56304"
+        ]
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D",
+        "D"
+      ],
+      "page": 9,
+      "table_index": 8,
+      "source": "camelot_lattice"
+    },
+    {
+      "table_id": "mp_sfs6_mrc_p10_t9",
+      "rows": [
+        [
+          "Enter the spreadsheet \nfile (.CSV) to upload  \nView the results",
+          "",
+          ""
+        ]
+      ],
+      "labels": [
+        "H"
+      ],
+      "page": 10,
+      "table_index": 9,
+      "source": "camelot_lattice"
+    }
+  ]
+}

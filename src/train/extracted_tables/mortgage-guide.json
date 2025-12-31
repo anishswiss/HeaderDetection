@@ -1,0 +1,45 @@
+{
+  "pdf_file": "mortgage-guide.pdf",
+  "tables": [
+    {
+      "table_id": "mortgage-guide_p3_t2",
+      "rows": [     
+        [
+          "LTV",
+          "Initial rate",
+          "Product fee",
+          "Early repayment charge",
+          "Loan size (inc all fees)",
+          "APRC %",
+          "TSB Mortgage Pro code"       
+        ],
+        [
+          "Up to 60%",
+          "3.89%",
+          "$995",
+          "3.5%",
+          "$5,000",
+          "6.8%",
+          "61GS"
+        ],
+        [
+          "60% to 75%",
+          "3.94%",
+          "$995",
+          "2.5%",
+          "$5,000",
+          "6.9%",
+          "61GT"
+        ]       
+      ],
+      "labels": [
+        "H",
+        "D",
+        "D"
+      ],
+      "page": 3,
+      "table_index": 2,
+      "source": "camelot_lattice"
+    }
+  ]
+}
